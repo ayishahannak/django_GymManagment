@@ -147,7 +147,7 @@ def time_schedule(request):
         form_data=ScheduleForm(request.POST)
         if form_data.is_valid():
             form_data.save()
-            return redirect("time_schedule_view")
+            return redirect("time_schedule")
     return render(request,"admin/time_schedule.html",{"form":form})
 
 

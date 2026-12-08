@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 
@@ -13,15 +14,40 @@ def client_home(request):
 
 
 @login_required(login_url='login_view')
+# def join_schedule(request, id):
+#
+#     schedule =Schedule.objects.get(id=id)
+#     data= request.user
+#
+#     client_data = Client.objects.get(client=data)
+#
+#     print(client_data)
+#     booking = Booking.objects.create(client=client_data, schedule=schedule)
+#
+#     return redirect('client_home')
+
+
+@login_required(login_url='login_view')
 def join_schedule(request, id):
 
-    schedule =Schedule.objects.get(id=id)
-    data= request.user
+    schedule = Schedule.objects.get(id=id)
+    data = request.user
 
     client_data = Client.objects.get(client=data)
 
-    print(client_data)
-    booking = Booking.objects.create(client=client_data, schedule=schedule)
+
+    if Booking.objects.filter(client=client_data, schedule=schedule).exists():
+
+        messages.warning(request, "You have already booked this schedule.")
+
+        return redirect('client_home')
+
+    booking = Booking.objects.create(
+        client=client_data,
+        schedule=schedule
+    )
+
+    messages.success(request, "Schedule booked successfully!")
 
     return redirect('client_home')
 
